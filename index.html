@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inventario</title>
-    <script src="./inventario.js"></script>
-    <script src="./producto.js"></script>
+    <title>Inventario Ordenado</title>
+    <script src="./js/Inventario.js"></script>
+    <script src="./js/Producto.js"></script>
   </head>
   <body>
     <div>
@@ -17,10 +17,10 @@
         <button type="button" id="btnAdd">Agregar</button>        
         <button type="button" id="btnFind">Buscar</button>
         <button type="button" id="btnDel">Eliminar</button>
-        <button type="button" id="btnIns">Insertar</button>
         <button type="button" id="btnList">Listar</button>
+        <button type="button" id="btnListIvert">Listar Inverso</button>
         <button type="button" id="btnExtPr">Extraer Primero</button>
-        <button type="button" id="btnAddFirst">Agregar Inicio</button>
+        <button type="button" id="btnExtLast">Extraer Ultimo</button>
 
         <button type="reset">Cancelar</button>
       </form>
@@ -28,7 +28,7 @@
     <div id="detalles"></div>
     <script>
       let miInv = new Inventario();
-      let prueba = new Producto(1,"Lapiz",100,10);
+      let prueba = new Producto(10,"Lapiz",100,10);
       miInv.agregar(prueba);
       const btnAdd = document.getElementById("btnAdd");
       btnAdd.addEventListener("click", () => {
@@ -42,36 +42,18 @@
         msg.innerHTML += "<p>Se agrego el producto: " + producto.infoHtml() + "<p>";
       });
 
-      const btnAddFirst = document.getElementById("btnAddFirst");
-      btnAddFirst.addEventListener("click", () => {
-        let codigo = document.getElementById("txtCod").value;
-        let nombre = document.getElementById("txtNom").value;
-        let precio = document.getElementById("txtPre").value;
-        let cantidad  = document.getElementById("txtCan").value;
-        let producto = new Producto(codigo, nombre, cantidad, precio);
-        miInv.agregarInicio(producto);
-        let msg = document.getElementById("detalles");
-        msg.innerHTML += "<p>Se agrego el producto: " + producto.infoHtml() + " al inicio<p>";
-      });
-
-      const btnIns = document.getElementById("btnIns");
-      btnIns.addEventListener("click", () => {
-        let pos = parseInt(prompt("En que posicion?"));
-        let codigo = document.getElementById("txtCod").value;
-        let nombre = document.getElementById("txtNom").value;
-        let precio = document.getElementById("txtPre").value;
-        let cantidad  = document.getElementById("txtCan").value;
-        let producto = new Producto(codigo, nombre, cantidad, precio);
-        miInv.insertar(producto, pos);
-        let msg = document.getElementById("detalles");
-        msg.innerHTML += "<p>Se inserto el producto: " + producto.infoHtml() + "<p>";
-      });
-
       const btnList = document.getElementById("btnList");
       btnList.addEventListener("click", () => {
         let msg = document.getElementById("detalles");
         msg.innerHTML += "<h3>Listado</h3>";
         msg.innerHTML += miInv.listarHtml();
+      });
+
+      const btnListIvert = document.getElementById("btnListIvert");
+      btnListIvert.addEventListener("click", () => {
+        let msg = document.getElementById("detalles");
+        msg.innerHTML += "<h3>Listado</h3>";
+        msg.innerHTML += miInv.listarInvertHtml();
       });
 
       const btnDel = document.getElementById("btnDel");
@@ -103,6 +85,18 @@
         
         msg.innerHTML += "<h3>Extraer primer producto" + "</h3>";
         let bProducto = miInv.extraerPrimero();
+        document.getElementById("txtCod").value = bProducto.id;
+        document.getElementById("txtNom").value = bProducto.nombre;
+        document.getElementById("txtPre").value = bProducto.precio;
+        document.getElementById("txtCan").value = bProducto.cantidad;
+      });
+
+      const btnExtLast = document.getElementById("btnExtLast");
+      btnExtLast.addEventListener("click", () => {
+        let msg = document.getElementById("detalles");
+        
+        msg.innerHTML += "<h3>Extraer Ultimo producto" + "</h3>";
+        let bProducto = miInv.extraerUltimo();
         document.getElementById("txtCod").value = bProducto.id;
         document.getElementById("txtNom").value = bProducto.nombre;
         document.getElementById("txtPre").value = bProducto.precio;
